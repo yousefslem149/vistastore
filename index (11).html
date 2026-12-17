@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>VISTA STORE — Everyday, elevated</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f4f0e9">
+<meta name="description" content="VISTA STORE — elevated everyday essentials, thoughtfully selected.">
+<style>
+:root{--ivory:#f4f0e9;--cream:#ebe4d9;--sand:#d8cabb;--taupe:#8d8176;--ink:#172d48;--muted:#817a72;--line:rgba(23,45,72,.13);--white:#fffdf9;--serif:'Playfair Display',Georgia,serif;--sans:'DM Sans',Arial,sans-serif;--ease:cubic-bezier(.2,.7,.2,1)}
+#vista-store{font-family:var(--sans);color:var(--ink);background:var(--ivory);font-size:14px;line-height:1.5;overflow:hidden}
+#vista-store *{box-sizing:border-box}
+#vista-store a{color:inherit;text-decoration:none}
+#vista-store button,#vista-store input{font:inherit}
+#vista-store button{cursor:pointer}
+.vs-shell{width:min(1280px,calc(100% - 64px));margin:auto}
+.vs-announcement{background:var(--ink);color:#fff;text-align:center;padding:9px 16px;font-size:10px;letter-spacing:.16em;text-transform:uppercase}
+.vs-header{height:84px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:24px}
+.vs-brand{font-family:var(--serif);font-size:28px;letter-spacing:.22em;font-weight:600}
+.vs-nav{display:flex;align-items:center;gap:34px;font-size:11px;letter-spacing:.13em;text-transform:uppercase}
+.vs-nav a,.vs-header-action{transition:opacity .2s}.vs-nav a:hover,.vs-header-action:hover{opacity:.55}
+.vs-actions{display:flex;gap:20px;align-items:center}
+.vs-header-action{border:0;background:none;color:var(--ink);padding:6px;font-size:11px;letter-spacing:.08em}
+.vs-bag-count{display:inline-grid;place-items:center;background:var(--ink);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;margin-left:5px}
+.vs-menu{display:none;border:0;background:none;color:var(--ink);font-size:22px}
+.vs-hero{padding:54px 0 72px}
+.vs-hero-top{display:flex;justify-content:space-between;align-items:end;margin-bottom:24px;gap:24px}
+.vs-eyebrow{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.vs-hero-title{font:400 clamp(36px,5vw,62px)/1.05 var(--serif);letter-spacing:-.035em;margin:12px 0 0;max-width:550px}
+.vs-hero-title em{font-weight:400;color:var(--taupe)}
+.vs-hero-note{max-width:235px;color:var(--muted);font-size:12px;line-height:1.8}
+.vs-stage{position:relative;background:linear-gradient(135deg,#e9e1d6,#f5f1ea 58%,#e8dfd3);min-height:520px;overflow:hidden;border:1px solid rgba(23,45,72,.06)}
+.vs-stage:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.55),transparent 60%);pointer-events:none}
+.vs-rail{position:relative;height:520px;display:flex;align-items:center;justify-content:center;gap:0;touch-action:pan-y;user-select:none}
+.vs-item{position:absolute;left:50%;top:50%;width:min(32vw,370px);height:450px;transform:translate(-50%,-50%) scale(.72);opacity:.48;filter:saturate(.78);transition:transform .65s var(--ease),opacity .5s,filter .5s;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.vs-item img{height:100%;width:100%;object-fit:contain;mix-blend-mode:multiply;pointer-events:none;filter:drop-shadow(0 20px 16px rgba(54,42,29,.12))}
+.vs-item.is-active{transform:translate(-50%,-50%) scale(1);opacity:1;filter:none;z-index:3}
+.vs-item.is-left{transform:translate(calc(-50% - min(27vw,310px)),-50%) scale(.72);z-index:2}
+.vs-item.is-right{transform:translate(calc(-50% + min(27vw,310px)),-50%) scale(.72);z-index:2}
+.vs-item.is-far{opacity:.13;z-index:1;pointer-events:none}
+.vs-item.is-far-left{transform:translate(calc(-50% - min(48vw,550px)),-50%) scale(.55)}
+.vs-item.is-far-right{transform:translate(calc(-50% + min(48vw,550px)),-50%) scale(.55)}
+.vs-stage-control{position:absolute;z-index:5;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid rgba(23,45,72,.2);border-radius:50%;background:rgba(255,253,249,.65);color:var(--ink);font-size:18px;display:grid;place-items:center;transition:background .2s}
+.vs-stage-control:hover{background:#fff}.vs-prev{left:22px}.vs-next{right:22px}
+.vs-stage-bottom{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 28px 24px;margin-top:-2px}
+.vs-product-meta{display:flex;flex-direction:column;gap:3px}
+.vs-product-name{font:400 21px var(--serif)}
+.vs-product-price{font-size:12px;color:var(--muted);letter-spacing:.04em}
+.vs-product-center{display:flex;flex-direction:column;align-items:center;gap:12px}
+.vs-sizes{display:flex;gap:7px;align-items:center}
+.vs-size{min-width:29px;height:29px;padding:0 7px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:10px}
+.vs-size.is-selected{background:var(--ink);color:#fff;border-color:var(--ink)}
+.vs-primary{border:1px solid var(--ink);background:var(--ink);color:white;padding:14px 30px;font-size:10px;letter-spacing:.17em;text-transform:uppercase;transition:background .2s,color .2s}
+.vs-primary:hover{background:transparent;color:var(--ink)}
+.vs-count{font-size:10px;color:var(--muted);letter-spacing:.12em}
+.vs-section{padding:74px 0}
+.vs-section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:26px}
+.vs-section-title{font:400 clamp(30px,4vw,43px)/1.1 var(--serif);margin:7px 0 0}
+.vs-text-link{font-size:10px;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid var(--ink);padding-bottom:5px}
+.vs-product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+.vs-card{min-width:0}
+.vs-card-image{aspect-ratio:3/4;background:#e9e2d8;overflow:hidden;position:relative}
+.vs-card-image img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .6s var(--ease)}
+.vs-card:hover .vs-card-image img{transform:scale(1.035)}
+.vs-card-tag{position:absolute;top:12px;left:12px;background:rgba(255,253,249,.88);padding:6px 9px;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.vs-card-info{display:flex;justify-content:space-between;gap:10px;padding-top:12px}
+.vs-card-name{font:400 16px var(--serif);margin:0 0 3px}
+.vs-card-price{font-size:11px;color:var(--muted)}
+.vs-add{border:1px solid var(--line);background:transparent;width:32px;height:32px;flex:none;font-size:18px;color:var(--ink)}
+.vs-category-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px}
+.vs-category{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--cream)}
+.vs-category img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;transition:transform .6s var(--ease)}
+.vs-category:hover img{transform:scale(1.04)}
+.vs-category span{position:absolute;bottom:16px;left:16px;background:rgba(255,253,249,.9);padding:9px 12px;font:400 16px var(--serif)}
+.vs-story{background:var(--ink);color:#f8f4ed;padding:78px 0}
+.vs-story-inner{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.vs-story-kicker{color:#c5b8a8}
+.vs-story-title{font:400 clamp(34px,4.5vw,54px)/1.12 var(--serif);margin:14px 0 22px}
+.vs-story-copy{color:#d5d0c8;max-width:440px;line-height:1.9;font-size:13px}
+.vs-story-mark{border:1px solid rgba(255,255,255,.22);min-height:290px;display:grid;place-items:center;text-align:center;font:400 clamp(46px,8vw,90px) var(--serif);letter-spacing:.17em;color:#e9dfd1}
+.vs-newsletter{text-align:center;padding:76px 20px;background:var(--cream)}
+.vs-newsletter h2{font:400 38px var(--serif);margin:10px 0}
+.vs-newsletter p{color:var(--muted);font-size:12px}
+.vs-news-form{display:flex;max-width:440px;margin:24px auto 0;border-bottom:1px solid var(--ink)}
+.vs-news-form input{flex:1;min-width:0;border:0;background:transparent;padding:13px 4px;outline:none;color:var(--ink);font-size:12px}
+.vs-news-form button{border:0;background:none;color:var(--ink);font-size:10px;letter-spacing:.15em}
+.vs-footer{background:#e8e1d7;padding:44px 0 25px}
+.vs-footer-top{display:flex;justify-content:space-between;gap:40px;padding-bottom:36px}
+.vs-footer-brand{font:400 27px var(--serif);letter-spacing:.2em}
+.vs-footer-links{display:flex;gap:28px;flex-wrap:wrap;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.vs-footer-bottom{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+.vs-drawer-backdrop{position:fixed;inset:0;background:rgba(17,27,38,.38);z-index:9998;opacity:0;visibility:hidden;transition:.25s}
+.vs-drawer{position:fixed;z-index:9999;right:0;top:0;height:100dvh;width:min(420px,100%);background:var(--white);padding:26px;transform:translateX(100%);transition:transform .35s var(--ease);display:flex;flex-direction:column}
+.vs-drawer-open .vs-drawer-backdrop{opacity:1;visibility:visible}.vs-drawer-open .vs-drawer{transform:translateX(0)}
+.vs-drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}
+.vs-drawer-head strong{font:400 24px var(--serif)}
+.vs-close{border:0;background:none;font-size:24px;color:var(--ink)}
+.vs-cart-list{overflow:auto;flex:1;padding:16px 0}
+.vs-cart-row{display:grid;grid-template-columns:74px 1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line)}
+.vs-cart-row img{width:74px;height:92px;object-fit:cover;background:var(--cream);mix-blend-mode:multiply}
+.vs-cart-row strong{font:400 15px var(--serif)}
+.vs-cart-row small{display:block;color:var(--muted);margin-top:4px}
+.vs-cart-remove{border:0;background:none;color:var(--muted);font-size:11px;text-decoration:underline}
+.vs-cart-bottom{border-top:1px solid var(--line);padding-top:18px}
+.vs-cart-total{display:flex;justify-content:space-between;margin-bottom:16px}
+.vs-cart-empty{color:var(--muted);text-align:center;padding:55px 0}
+.vs-toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:#fff;padding:12px 18px;font-size:11px;letter-spacing:.04em;opacity:0;pointer-events:none;transition:.25s;z-index:10000}
+.vs-toast.is-visible{opacity:1;transform:translate(-50%,0)}
+@media(max-width:900px){.vs-shell{width:min(100% - 40px,760px)}.vs-nav{gap:18px}.vs-stage,.vs-rail{min-height:450px;height:450px}.vs-item{height:380px;width:36vw}.vs-item.is-left{transform:translate(calc(-50% - 28vw),-50%) scale(.68)}.vs-item.is-right{transform:translate(calc(-50% + 28vw),-50%) scale(.68)}.vs-product-grid{grid-template-columns:repeat(2,1fr);row-gap:28px}.vs-category-grid{grid-template-columns:repeat(3,1fr)}.vs-story-inner{gap:36px}}
+@media(max-width:620px){.vs-nav.is-open{display:flex;position:absolute;z-index:30;top:68px;left:0;right:0;background:var(--ivory);padding:18px 22px;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}.vs-shell{width:calc(100% - 32px)}.vs-announcement{font-size:9px}.vs-header{height:68px}.vs-brand{font-size:23px}.vs-menu{display:block}.vs-nav{display:none}.vs-actions{gap:8px}.vs-header-action{font-size:10px}.vs-hero{padding:36px 0 48px}.vs-hero-top{display:block}.vs-hero-title{font-size:42px}.vs-hero-note{margin-top:12px;max-width:300px}.vs-stage,.vs-rail{height:390px;min-height:390px}.vs-item{width:60vw;height:320px}.vs-item.is-left{transform:translate(calc(-50% - 43vw),-50%) scale(.62)}.vs-item.is-right{transform:translate(calc(-50% + 43vw),-50%) scale(.62)}.vs-item.is-far{opacity:0}.vs-stage-control{width:34px;height:34px;font-size:15px}.vs-prev{left:9px}.vs-next{right:9px}.vs-stage-bottom{padding:0 14px 17px;display:grid;grid-template-columns:1fr auto;gap:12px}.vs-product-center{grid-column:1/-1;grid-row:2;flex-direction:row;justify-content:space-between;align-items:center}.vs-product-name{font-size:18px}.vs-primary{padding:12px 17px;font-size:9px}.vs-section{padding:52px 0}.vs-section-head{align-items:end}.vs-section-title{font-size:32px}.vs-product-grid{gap:22px 12px}.vs-card-name{font-size:14px}.vs-category-grid{grid-template-columns:repeat(2,1fr);gap:10px}.vs-category:last-child{display:none}.vs-category span{left:10px;bottom:10px;font-size:14px}.vs-story{padding:58px 0}.vs-story-inner{grid-template-columns:1fr;gap:28px}.vs-story-mark{min-height:170px}.vs-newsletter{padding:58px 16px}.vs-newsletter h2{font-size:32px}.vs-footer-top,.vs-footer-bottom{flex-direction:column;gap:20px}.vs-footer-links{gap:16px}}
+@media(prefers-reduced-motion:reduce){#vista-store *{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+</head><body>
+
+<div id="vista-store">
+  <div class="vs-announcement">Complimentary delivery on orders over EGP 2,500</div>
+  <div class="vs-shell">
+    <header class="vs-header">
+      <button class="vs-menu" type="button" aria-label="Open menu" id="vs-menu">☰</button>
+      <a class="vs-brand" href="#vista-store" aria-label="VISTA STORE home">VISTA</a>
+      <nav class="vs-nav" aria-label="Main navigation">
+        <a href="#vs-new">New arrivals</a><a href="#vs-categories">Categories</a><a href="#vs-bestsellers">Best sellers</a><a href="#vs-story">Our story</a>
+      </nav>
+      <div class="vs-actions">
+        <button class="vs-header-action" type="button" id="vs-search">SEARCH</button>
+        <button class="vs-header-action" type="button" id="vs-open-cart">BAG <span class="vs-bag-count" id="vs-bag-count">0</span></button>
+      </div>
+    </header>
+  </div>
+
+  <main>
+    <section class="vs-hero vs-shell">
+      <div class="vs-hero-top">
+        <div><div class="vs-eyebrow">The VISTA edit · 01 / 05</div><h1 class="vs-hero-title">Everyday pieces.<br><em>Considered beautifully.</em></h1></div>
+        <p class="vs-hero-note">A thoughtful wardrobe of modern essentials, chosen to move effortlessly with you.</p>
+      </div>
+      <div class="vs-stage" aria-label="Explore the collection">
+        <div class="vs-rail" id="vs-rail"></div>
+        <button class="vs-stage-control vs-prev" type="button" id="vs-prev" aria-label="Previous product">‹</button>
+        <button class="vs-stage-control vs-next" type="button" id="vs-next" aria-label="Next product">›</button>
+        <div class="vs-stage-bottom">
+          <div class="vs-product-meta"><span class="vs-product-name" id="vs-hero-name">The Soft Knit Cardigan</span><span class="vs-product-price" id="vs-hero-price">EGP 1,250</span></div>
+          <div class="vs-product-center"><div class="vs-sizes" id="vs-hero-sizes" aria-label="Available sizes"></div><span class="vs-count" id="vs-counter">01 / 05</span></div>
+          <button class="vs-primary" type="button" id="vs-shop-selected">Shop now</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="vs-section vs-shell" id="vs-new">
+      <div class="vs-section-head"><div><div class="vs-eyebrow">Just landed</div><h2 class="vs-section-title">New arrivals</h2></div><a class="vs-text-link" href="#" data-vista-collection="new-arrivals">Discover all</a></div>
+      <div class="vs-product-grid" id="vs-new-grid"></div>
+    </section>
+
+    <section class="vs-section vs-shell" id="vs-categories">
+      <div class="vs-section-head"><div><div class="vs-eyebrow">Find your fit</div><h2 class="vs-section-title">Shop by category</h2></div></div>
+      <div class="vs-category-grid" id="vs-category-grid"></div>
+    </section>
+
+    <section class="vs-section vs-shell" id="vs-bestsellers">
+      <div class="vs-section-head"><div><div class="vs-eyebrow">Most loved</div><h2 class="vs-section-title">Best sellers</h2></div><a class="vs-text-link" href="#" data-vista-collection="best-sellers">Shop best sellers</a></div>
+      <div class="vs-product-grid" id="vs-best-grid"></div>
+    </section>
+
+    <section class="vs-story" id="vs-story">
+      <div class="vs-shell vs-story-inner">
+        <div><div class="vs-eyebrow vs-story-kicker">A little about VISTA</div><h2 class="vs-story-title">Less, but better.<br>Always in style.</h2><p class="vs-story-copy">VISTA is a considered approach to everyday dressing. We believe the pieces you reach for most should feel effortless, versatile and beautifully made. Thoughtful silhouettes, timeless tones and details that make getting dressed feel simple.</p><a class="vs-text-link" style="color:#f8f4ed;border-color:#f8f4ed;display:inline-block;margin-top:18px" href="#vs-new">Explore the collection</a></div>
+        <div class="vs-story-mark" aria-label="VISTA wordmark">VISTA</div>
+      </div>
+    </section>
+
+    <section class="vs-newsletter">
+      <div class="vs-eyebrow">A note from VISTA</div><h2>Stay in the know.</h2><p>New arrivals, considered edits and little things worth opening.</p>
+      <form class="vs-news-form" id="vs-news-form"><input type="email" id="vs-news-email" placeholder="Your email address" required aria-label="Email address"><button type="submit">SUBSCRIBE ↗</button></form>
+    </section>
+  </main>
+
+  <footer class="vs-footer"><div class="vs-shell">
+    <div class="vs-footer-top"><div><div class="vs-footer-brand">VISTA</div><div class="vs-eyebrow" style="margin-top:8px">Everyday, elevated.</div></div><div class="vs-footer-links"><a href="#vs-new">Shop</a><a href="#vs-story">About VISTA</a><a href="#" data-vista-page="contact">Contact</a><a href="#" data-vista-page="shipping">Shipping & returns</a><a href="#" data-vista-page="privacy">Privacy</a></div></div>
+    <div class="vs-footer-bottom"><span>© <span id="vs-year"></span> VISTA STORE. All rights reserved.</span><span>Designed with intention.</span></div>
+  </div></footer>
+
+  <div class="vs-drawer-backdrop" id="vs-backdrop"></div>
+  <aside class="vs-drawer" id="vs-drawer" aria-label="Shopping bag" aria-modal="true" role="dialog">
+    <div class="vs-drawer-head"><strong>Your bag</strong><button class="vs-close" type="button" id="vs-close-cart" aria-label="Close bag">×</button></div>
+    <div class="vs-cart-list" id="vs-cart-list"><div class="vs-cart-empty">Your bag is currently empty.</div></div>
+    <div class="vs-cart-bottom"><div class="vs-cart-total"><span>Subtotal</span><strong id="vs-cart-total">EGP 0</strong></div><button class="vs-primary" style="width:100%" type="button" id="vs-checkout">Continue to checkout</button><p class="vs-eyebrow" id="vs-checkout-note" style="text-align:center;margin-top:12px">Checkout destination is configured by the store owner.</p></div>
+  </aside>
+  <div class="vs-toast" id="vs-toast" role="status" aria-live="polite"></div>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  /* STORE CONNECTION
+     GitHub Pages edition: static hosting only. Demo products/prices are placeholders.
+     Connect real product URLs and checkout in VISTA_STORE_CONFIG before launch.
+     EasyOrders product sync can be supplied by defining window.VISTA_STORE_PRODUCTS
+     before this script. Each product object: id, name, price, image, sizes, category,
+     url, collection ("new" / "best"), tag. No undocumented Liquid variables are used.
+  */
+  const DEMO_PRODUCTS = [
+    {id:"soft-knit-cardigan",name:"The Soft Knit Cardigan",price:1250,image:"./assets/cardigan.webp",sizes:["S","M","L","XL"],category:"Cardigans",collection:"new",tag:"New",url:""},
+    {id:"everyday-top",name:"The Everyday Top",price:690,image:"./assets/top.webp",sizes:["S","M","L","XL"],category:"Tops",collection:"new",tag:"Essential",url:""},
+    {id:"wide-leg-denim",name:"The Wide-Leg Denim",price:1490,image:"./assets/denim.webp",sizes:["36","38","40","42"],category:"Jeans",collection:"best",tag:"Bestseller",url:""},
+    {id:"navy-co-ord",name:"The Navy Co-ord Set",price:1890,image:"./assets/navy-set.webp",sizes:["S","M","L"],category:"Sets",collection:"best",tag:"Bestseller",url:""},
+    {id:"relaxed-sweatshirt",name:"The Relaxed Sweatshirt",price:990,image:"./assets/sweatshirt.webp",sizes:["S","M","L","XL"],category:"Casual Wear",collection:"new",tag:"New",url:""}
+  ];
+  const config = Object.assign({
+    currency:"EGP",
+    checkoutUrl:"",
+    searchUrl:"",
+    collections:{},
+    pages:{},
+    newsletterUrl:""
+  }, window.VISTA_STORE_CONFIG || {});
+  const raw = Array.isArray(window.VISTA_STORE_PRODUCTS) && window.VISTA_STORE_PRODUCTS.length
+    ? window.VISTA_STORE_PRODUCTS : DEMO_PRODUCTS;
+  const products = raw.map((p,i) => ({
+    id:String(p.id ?? p.slug ?? `vista-${i+1}`),
+    name:p.name || p.title || "VISTA essential",
+    price:Number(p.price ?? p.sale_price ?? 0),
+    image:p.image || p.image_url || "./assets/cardigan.webp",
+    sizes:Array.isArray(p.sizes) ? p.sizes : ["S","M","L"],
+    category:p.category || "Casual Wear",
+    collection:p.collection || (i<3 ? "new" : "best"),
+    tag:p.tag || "",
+    url:p.url || p.product_url || ""
+  }));
+
+  const $ = id => document.getElementById(id);
+  const money = value => `${config.currency} ${Number(value || 0).toLocaleString("en-EG")}`;
+  let active = 0, selectedSize = "", cart = [];
+  const showToast = message => { const el=$("vs-toast"); el.textContent=message; el.classList.add("is-visible"); clearTimeout(showToast.timer); showToast.timer=setTimeout(()=>el.classList.remove("is-visible"),2300); };
+  const safe = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const getProduct = id => products.find(p=>p.id===id);
+
+  function renderRail(){
+    const rail=$("vs-rail");
+    rail.innerHTML=products.map((p,i)=>`<button type="button" class="vs-item" data-index="${i}" aria-label="Select ${safe(p.name)}"><img src="${safe(p.image)}" alt="${safe(p.name)} on a wooden hanger" draggable="false"></button>`).join("");
+    updateActive();
+  }
+  function updateActive(){
+    const items=[...document.querySelectorAll("#vs-rail .vs-item")];
+    items.forEach((el,i)=>{
+      const d=(i-active+products.length)%products.length;
+      el.className="vs-item";
+      if(d===0) el.classList.add("is-active");
+      else if(d===1 || d===products.length-1) el.classList.add(d===1?"is-right":"is-left");
+      else if(d===2 || d===products.length-2) el.classList.add(d===2?"is-far-right":"is-far-left","is-far");
+      else el.classList.add("is-far","is-far-right");
+    });
+    const p=products[active]; if(!p)return;
+    selectedSize=p.sizes[0] || "";
+    $("vs-hero-name").textContent=p.name;
+    $("vs-hero-price").textContent=money(p.price);
+    $("vs-counter").textContent=`${String(active+1).padStart(2,"0")} / ${String(products.length).padStart(2,"0")}`;
+    $("vs-hero-sizes").innerHTML=p.sizes.map(s=>`<button type="button" class="vs-size ${s===selectedSize?"is-selected":""}" data-size="${safe(s)}">${safe(s)}</button>`).join("");
+    items.forEach((el,i)=>el.setAttribute("aria-pressed",String(i===active)));
+  }
+  function move(step){active=(active+step+products.length)%products.length;updateActive();}
+  function addToCart(product,size){
+    const existing=cart.find(x=>x.id===product.id && x.size===size);
+    if(existing) existing.qty++;
+    else cart.push({id:product.id,size,qty:1});
+    renderCart();showToast(`${product.name} added to your bag`);
+  }
+  function renderCart(){
+    const count=cart.reduce((n,x)=>n+x.qty,0);
+    $("vs-bag-count").textContent=count;
+    $("vs-cart-list").innerHTML=cart.length?cart.map(item=>{
+      const p=getProduct(item.id);return `<div class="vs-cart-row"><img src="${safe(p.image)}" alt=""><div><strong>${safe(p.name)}</strong><small>Size: ${safe(item.size)} · Qty: ${item.qty}</small><small>${money(p.price*item.qty)}</small></div><button class="vs-cart-remove" type="button" data-remove="${safe(item.id)}" data-size="${safe(item.size)}">Remove</button></div>`;
+    }).join(""):`<div class="vs-cart-empty">Your bag is currently empty.</div>`;
+    $("vs-cart-total").textContent=money(cart.reduce((n,x)=>n+(getProduct(x.id)?.price||0)*x.qty,0));
+  }
+  function openCart(){document.body.classList.add("vs-drawer-open");}
+  function closeCart(){document.body.classList.remove("vs-drawer-open");}
+  function card(p){
+    return `<article class="vs-card"><a class="vs-card-image" href="${safe(p.url||"#")}" data-product-link="${safe(p.id)}"><img src="${safe(p.image)}" alt="${safe(p.name)}" loading="lazy">${p.tag?`<span class="vs-card-tag">${safe(p.tag)}</span>`:""}</a><div class="vs-card-info"><div><h3 class="vs-card-name">${safe(p.name)}</h3><span class="vs-card-price">${money(p.price)}</span></div><button class="vs-add" type="button" data-add="${safe(p.id)}" aria-label="Add ${safe(p.name)} to bag">+</button></div></article>`;
+  }
+  function renderSections(){
+    $("vs-new-grid").innerHTML=products.filter(p=>p.collection==="new").slice(0,4).map(card).join("");
+    $("vs-best-grid").innerHTML=products.filter(p=>p.collection==="best").slice(0,4).map(card).join("");
+    const cats=["Cardigans","Tops","Jeans","Sets","Casual Wear"];
+    $("vs-category-grid").innerHTML=cats.map((c,i)=>{
+      const p=products.find(x=>x.category.toLowerCase()===c.toLowerCase())||products[i%products.length];
+      const url=config.collections[c]||"#vs-new";
+      return `<a class="vs-category" href="${safe(url)}"><img src="${safe(p.image)}" alt="${safe(c)}" loading="lazy"><span>${safe(c)}</span></a>`;
+    }).join("");
+  }
+
+  $("vs-prev").addEventListener("click",()=>move(-1));
+  $("vs-next").addEventListener("click",()=>move(1));
+  $("vs-rail").addEventListener("click",e=>{const item=e.target.closest("[data-index]");if(item){active=Number(item.dataset.index);updateActive();}});
+  $("vs-hero-sizes").addEventListener("click",e=>{const b=e.target.closest("[data-size]");if(!b)return;selectedSize=b.dataset.size;[...$("vs-hero-sizes").children].forEach(x=>x.classList.toggle("is-selected",x===b));});
+  $("vs-shop-selected").addEventListener("click",()=>{const p=products[active];if(p.url){location.href=p.url;return;}addToCart(p,selectedSize||p.sizes[0]||"One size");openCart();});
+  $("vs-open-cart").addEventListener("click",openCart);$("vs-close-cart").addEventListener("click",closeCart);$("vs-backdrop").addEventListener("click",closeCart);
+  $("vs-cart-list").addEventListener("click",e=>{const b=e.target.closest("[data-remove]");if(!b)return;cart=cart.filter(x=>!(x.id===b.dataset.remove&&x.size===b.dataset.size));renderCart();});
+  $("vs-checkout").addEventListener("click",()=>{if(!cart.length){showToast("Your bag is empty");return;}if(config.checkoutUrl){location.href=config.checkoutUrl;return;}showToast("Add your EasyOrders checkout URL in VISTA_STORE_CONFIG.");});
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-add]");if(b){const p=getProduct(b.dataset.add);if(p){addToCart(p,p.sizes[0]||"One size");openCart();}}
+    const link=e.target.closest("[data-product-link]");if(link){const p=getProduct(link.dataset.productLink);if(!p?.url){e.preventDefault();active=products.findIndex(x=>x.id===p.id);updateActive();window.scrollTo({top:0,behavior:"smooth"});}}
+    const collection=e.target.closest("[data-vista-collection]");if(collection){const url=config.collections[collection.dataset.vistaCollection];if(url){e.preventDefault();location.href=url;}else if(collection.getAttribute("href")==="#"){e.preventDefault();showToast("Connect this collection link in VISTA_STORE_CONFIG.");}}
+    const page=e.target.closest("[data-vista-page]");if(page){const url=config.pages[page.dataset.vistaPage];if(url){e.preventDefault();location.href=url;}else if(page.getAttribute("href")==="#"){e.preventDefault();showToast("Add this page URL in VISTA_STORE_CONFIG.");}}
+  });
+  $("vs-search").addEventListener("click",()=>{if(config.searchUrl)location.href=config.searchUrl;else showToast("Add your store search URL in VISTA_STORE_CONFIG.");});
+  $("vs-menu").addEventListener("click",()=>{document.querySelector(".vs-nav")?.classList.toggle("is-open");showToast("Use the category links below to explore VISTA.");});
+  $("vs-news-form").addEventListener("submit",e=>{e.preventDefault();const email=$("vs-news-email").value.trim();if(config.newsletterUrl){const form=e.currentTarget;form.action=config.newsletterUrl;form.method="post";form.submit();}else showToast(`Thanks — connect your newsletter provider to subscribe ${email}.`);});
+  let startX=0;const rail=$("vs-rail");
+  rail.addEventListener("touchstart",e=>{startX=e.changedTouches[0].clientX;},{passive:true});
+  rail.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-startX;if(Math.abs(dx)>35)move(dx<0?1:-1);},{passive:true});
+  rail.addEventListener("keydown",e=>{if(e.key==="ArrowLeft")move(-1);if(e.key==="ArrowRight")move(1);});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape")closeCart();});
+  $("vs-year").textContent=new Date().getFullYear();
+  renderRail();renderSections();renderCart();
+})();
+</script>
+
+</body></html>
